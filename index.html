@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TROBBU · Tu villa, tu semana, tu IA</title>
+<style>
+:root{--green:#063d2e;--green2:#0a5a43;--gold:#c9a45c;--gold2:#e8cf94;--cream:#f7f2e7;--ink:#13231d;--muted:#6d7a72;--card:#fff;--line:#e7dfcf;--shadow:0 18px 45px rgba(6,61,46,.16);--radius:24px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 15% -5%,#145c46 0,transparent 55%),radial-gradient(800px 500px at 100% 0,#d9bd7d55,transparent 50%),#e9e2d2;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}img{max-width:100%}
+.phone{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--cream);position:relative;box-shadow:0 0 0 1px #0001,0 30px 80px #0003;overflow:hidden}
+@media(min-width:700px){.phone{margin:22px auto;border-radius:38px;min-height:calc(100dvh - 44px)}}
+.view{display:none;padding:0 18px 112px;animation:rise .45s cubic-bezier(.2,.9,.25,1)}
+.view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes pulse{0%{box-shadow:0 0 0 0 #c9a45c66}100%{box-shadow:0 0 0 22px transparent}}@keyframes shimmer{to{background-position:200% center}}
+.top{margin:0 -18px;padding:22px 20px 20px;background:linear-gradient(145deg,#042c21,var(--green) 55%,#0d6a4e);color:#fff;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;right:-110px;top:-130px;box-shadow:0 0 0 34px #ffffff08,0 0 0 72px #ffffff05}
+.brandrow{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.logo{font-size:30px;font-weight:900;letter-spacing:.22em}.logo span{color:var(--gold2)}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:#ffffff18;color:#fff;border:1px solid #ffffff2a;backdrop-filter:blur(8px);font-size:19px}
+.hello{margin:22px 0 4px;font-size:15px;color:#dcebe3;position:relative;z-index:1}.heroTitle{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.03em;max-width:320px;position:relative;z-index:1}.heroTitle em{color:var(--gold2);font-style:normal}
+.cuponera{margin-top:18px;background:linear-gradient(110deg,#a87f35,var(--gold) 45%,#f0d99e 70%,var(--gold));background-size:200% auto;animation:shimmer 5s linear infinite;color:#2d2105;border-radius:20px;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;box-shadow:0 14px 30px #0003;text-align:left;width:100%}
+.cuponera b{display:block;font-size:17px}.cuponera small{opacity:.75}.cuponera .go{background:#063d2e;color:#fff;border-radius:999px;padding:9px 13px;font-weight:800}
+.search{margin:18px 0 4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 17px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 28px #063d2e12}.search input{border:0;outline:0;flex:1;min-width:0;background:transparent}.search button{background:var(--green);color:#fff;border-radius:999px;padding:10px 15px;font-weight:800}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 12px}.sectionHead h2{margin:0;font-size:21px;letter-spacing:-.02em}.sectionHead button{background:none;color:var(--green2);font-weight:800}
+.stories{display:flex;gap:15px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 auto;text-align:center;background:none;color:var(--ink);font-size:12px;font-weight:700}.ring{width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(from 40deg,var(--gold),#0a5a43,var(--gold2),var(--gold));margin-bottom:7px;transition:.25s}.story:active .ring{transform:scale(.93)}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--cream);font-style:normal;font-size:25px;color:#fff}.s1 i{background:linear-gradient(145deg,#0a5a43,#18a47a)}.s2 i{background:linear-gradient(145deg,#7a5a1e,#d9ad55)}.s3 i{background:linear-gradient(145deg,#146c7a,#39b6c4)}.s4 i{background:linear-gradient(145deg,#28324d,#7b8fc7)}.s5 i{background:linear-gradient(145deg,#8c3d5a,#e07a9a)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 12px 32px #063d2e10}
+.benefit{background:linear-gradient(145deg,#fff,#fff8e9);position:relative;overflow:hidden}.benefit:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--gold),var(--green2))}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#e5f4ec;color:#07583f;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900}.dot{width:8px;height:8px;border-radius:50%;background:#18a47a;box-shadow:0 0 0 5px #18a47a22}
+.benefit h3{font-size:24px;margin:14px 0 5px;letter-spacing:-.02em}.muted{color:var(--muted);line-height:1.45}.nights{display:flex;gap:10px;margin:16px 0}.nights div{flex:1;background:#f4efe2;border-radius:16px;padding:12px}.nights b{display:block;font-size:22px;color:var(--green)}.nights span{font-size:12px;color:var(--muted)}
+.primary{width:100%;background:var(--green);color:#fff;border-radius:16px;padding:15px;font-weight:900;box-shadow:0 12px 24px #063d2e33;transition:.2s}.primary:active{transform:scale(.98)}.secondary{width:100%;background:#fff;color:var(--green);border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:900}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;text-align:left;box-shadow:0 10px 24px #063d2e0d}.quick .ic{font-size:27px;display:block;margin-bottom:9px}.quick b{display:block}.quick span{color:var(--muted);font-size:13px;line-height:1.35}
+.dest{overflow:hidden;padding:0;margin-bottom:16px}.photo{height:190px;position:relative;color:#fff;display:flex;align-items:end;padding:18px;overflow:hidden}.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#021f17cc)}.photo>*{position:relative;z-index:1}
+.beach{background:radial-gradient(circle at 78% 18%,#ffe9a8 0 42px,transparent 44px),linear-gradient(160deg,#7fd4d2 0 42%,#e8d6a4 43% 62%,#1d7a68 63%)}.paris{background:radial-gradient(circle at 82% 16%,#fff2c4 0 34px,transparent 36px),linear-gradient(160deg,#aebfe0 0 45%,#5d6f9d 46% 68%,#26324f 69%)}
+.photo h3{margin:0;font-size:27px;text-shadow:0 3px 16px #0008}.photo p{margin:3px 0 0;color:#ffffffdd}.priceTag{position:absolute;top:15px;right:15px;background:#ffffffe8;color:var(--green);padding:8px 11px;border-radius:999px;font-weight:900;font-size:13px;z-index:2}
+.destBody{padding:16px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#f1ead9;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:750;color:#5b4a22}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.actions button{border-radius:14px;padding:12px;font-weight:900}.ghost{background:#f4efe2;color:var(--green)}.solid{background:var(--green);color:#fff}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:4px 1px 12px;scrollbar-width:none}.filter{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:850;color:var(--muted)}.filter.on{background:var(--green);color:#fff;border-color:var(--green)}
+.pageHead{padding:24px 2px 8px}.pageHead small{color:var(--gold);font-weight:950;letter-spacing:.16em;text-transform:uppercase}.pageHead h1{margin:5px 0;font-size:34px;letter-spacing:-.04em}.pageHead p{margin:0;color:var(--muted);line-height:1.45}
+.profile{display:flex;gap:15px;align-items:center}.avatar{width:72px;height:72px;border-radius:24px;background:linear-gradient(145deg,var(--green),#12805f);color:var(--gold2);display:grid;place-items:center;font-size:25px;font-weight:950;box-shadow:var(--shadow)}.profile h2{margin:0 0 4px;font-size:22px}.profile p{margin:0;color:var(--muted)}
+.menu{padding:6px;margin-top:16px}.menu button{width:100%;display:flex;align-items:center;gap:13px;background:none;text-align:left;padding:15px 12px;border-bottom:1px solid #f0e8d8;color:var(--ink)}.menu button:last-child{border:0}.menu .ic{width:42px;height:42px;border-radius:14px;background:#f3ecdc;display:grid;place-items:center;font-size:20px;flex:0 0 auto}.menu b{display:block}.menu span{color:var(--muted);font-size:13px}.menu .arr{margin-left:auto;color:#a99b7d;font-size:22px}
+.walletHero{background:linear-gradient(145deg,#042c21,#0a5a43 60%,#12805f);color:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.walletHero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid #ffffff2a;right:-80px;top:-90px}.walletHero small{color:#cfe5da;font-weight:800;letter-spacing:.12em}.balance{font-size:42px;font-weight:950;letter-spacing:-.04em;margin:8px 0}.walletStats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:18px;position:relative;z-index:1}.walletStats div{background:#ffffff18;border:1px solid #ffffff22;border-radius:16px;padding:11px}.walletStats b{display:block}.walletStats span{font-size:11px;color:#d8e9df}
+.coupon{display:flex;gap:13px;align-items:center;margin-bottom:11px}.coupon .ticket{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,var(--gold),#efd28e);display:grid;place-items:center;font-size:25px;flex:0 0 auto}.coupon b{display:block}.coupon span{color:var(--muted);font-size:13px}.coupon strong{margin-left:auto;color:var(--green);white-space:nowrap}
+.move{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid #eee4d0}.move:last-child{border:0}.move .ic{width:42px;height:42px;border-radius:50%;background:#e7f3ec;display:grid;place-items:center}.move b{display:block}.move span{color:var(--muted);font-size:13px}.move strong{margin-left:auto}.plus{color:#0a7a55}.minus{color:#9a5b18}
+.swapCard{text-align:center;padding:26px 18px}.swapOrb{width:104px;height:104px;margin:4px auto 16px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8,#0000 34%),linear-gradient(145deg,#12805f,var(--green));display:grid;place-items:center;font-size:44px;color:#fff;animation:floaty 3.4s ease-in-out infinite;box-shadow:var(--shadow)}
+.reserva{display:flex;gap:14px;align-items:center}.thumb{width:76px;height:76px;border-radius:20px;flex:0 0 auto}.thumb.beach,.thumb.paris{height:76px}.reserva h3{margin:0 0 4px}.reserva p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+.bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(398px,calc(100% - 24px));background:#fffffff2;backdrop-filter:blur(18px);border:1px solid #e5dbc5;border-radius:26px;box-shadow:0 20px 45px #063d2e2b;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:40}
+.navBtn{background:none;color:#7a857e;border-radius:19px;padding:8px 2px 7px;font-size:11px;font-weight:850;display:grid;place-items:center;gap:2px;transition:.22s}.navBtn i{font-style:normal;font-size:21px;line-height:1}.navBtn.on{background:var(--green);color:#fff;transform:translateY(-3px);box-shadow:0 10px 20px #063d2e35}
+.iaFab{position:fixed;right:max(18px,calc(50% - 197px));bottom:104px;width:64px;height:64px;border-radius:50%;z-index:41;color:#fff;font-weight:950;background:radial-gradient(circle at 30% 25%,#ffe9ad,#c9a45c 34%,#0a5a43 72%);box-shadow:0 18px 35px #063d2e45;animation:pulse 2.2s infinite}
+.modalWrap{position:fixed;inset:0;background:#03251bcc;backdrop-filter:blur(7px);z-index:80;display:none;place-items:end center;padding:16px}.modalWrap.open{display:grid}.modal{width:min(430px,100%);background:#fff;border-radius:30px;padding:24px;animation:rise .4s cubic-bezier(.2,.9,.25,1);max-height:88dvh;overflow:auto}.modal h2{margin:8px 0;font-size:28px;letter-spacing:-.03em}.modal .orbMini{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe9ad,#c9a45c 35%,#0a5a43 75%);display:grid;place-items:center;font-size:30px}
+.payOpt{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#f8f3e8;border:2px solid transparent;border-radius:18px;padding:15px;margin-top:10px}.payOpt.on{border-color:var(--gold);background:#fff8e9}.payOpt .ic{font-size:25px}.payOpt b{display:block}.payOpt span{color:var(--muted);font-size:13px}.payOpt .check{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid #d8cba9;display:grid;place-items:center;color:#fff}.payOpt.on .check{background:var(--green);border-color:var(--green)}
+.sheet{position:fixed;inset:0;background:#03251bb8;backdrop-filter:blur(6px);z-index:70;display:none;place-items:end center}.sheet.open{display:grid}.iaPanel{width:min(430px,100%);height:min(86dvh,760px);background:var(--cream);border-radius:30px 30px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:rise .4s}
+.iaHead{background:linear-gradient(145deg,#042c21,#0a5a43);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}.iaOrb{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff3c4,#c9a45c 36%,#12805f 76%);display:grid;place-items:center;font-size:25px;animation:floaty 3s infinite}.iaHead h2{margin:0;font-size:21px}.iaHead p{margin:2px 0 0;color:#d5e8dd;font-size:13px}.close{margin-left:auto;background:#ffffff20;color:#fff;width:40px;height:40px;border-radius:50%;font-size:19px}
+.chat{flex:1;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:11px}.msg{max-width:86%;padding:13px 15px;border-radius:20px;line-height:1.45;animation:rise .3s}.msg.ia{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}.msg.me{background:var(--green);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}.msg b{color:var(--green)}.msg.me b{color:var(--gold2)}
+.quickChips{display:flex;gap:8px;overflow-x:auto;padding:0 15px 10px;scrollbar-width:none}.quickChips button{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:800;color:var(--green)}
+.composer{display:flex;gap:9px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid var(--line);background:#f8f3e8;border-radius:999px;padding:13px 16px;outline:0}.composer button{width:50px;height:50px;border-radius:50%;background:var(--green);color:#fff;font-size:20px;flex:0 0 auto}.composer .mic{background:linear-gradient(145deg,var(--gold),#a87f35)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#063d2e;color:#fff;padding:13px 17px;border-radius:999px;font-weight:850;z-index:90;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}.empty{text-align:center;padding:28px 18px}.empty .big{font-size:46px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="phone">
+  <!-- INICIO -->
+  <section class="view active" id="view-inicio">
+    <header class="top">
+      <div class="brandrow"><div class="logo">TROBBU<span>.</span></div><button class="iconbtn" onclick="toast('Sin notificaciones nuevas')" aria-label="Notificaciones">♡</button></div>
+      <p class="hello">Hola, Esteban</p>
+      <h1 class="heroTitle">Tu villa te conoce <em>antes de llegar.</em></h1>
+      <button class="cuponera" onclick="go('wallet')"><span><b>Cuponera TROBBU</b><small>Saldo, cashback y cupones en un solo lugar</small></span><span class="go">Abrir</span></button>
+      <form class="search" onsubmit="event.preventDefault();go('reservar')"><span>⌕</span><input aria-label="Buscar destino" placeholder="¿A dónde quieres ir?"><button>Buscar</button></form>
+    </header>
+
+    <div class="sectionHead"><h2>Comunidad</h2><button onclick="toast('Comunidad TROBBU')">Ver todo</button></div>
+    <div class="stories">
+      <button class="story s1" onclick="toast('Publica tu próxima estancia')"><span class="ring"><i>＋</i></span>Publicar</button>
+      <button class="story s2" onclick="toast('Socios TROBBU compartiendo su semana')"><span class="ring"><i>◎</i></span>Comunidad</button>
+      <button class="story s3" onclick="go('reservar')"><span class="ring"><i>≈</i></span>Beach House</button>
+      <button class="story s4" onclick="toast('Horizon · próxima apertura')"><span class="ring"><i>◇</i></span>Horizon</button>
+      <button class="story s5" onclick="toast('Pitahaya · experiencia en villa')"><span class="ring"><i>✿</i></span>Pitahaya</button>
+    </div>
+
+    <div class="sectionHead"><h2>Tu beneficio</h2></div>
+    <article class="card benefit">
+      <span class="badge"><span class="dot"></span>Beneficio activo</span>
+      <h3>Tu acceso está activo</h3>
+      <p class="muted">Tu semana TROBBU está lista para reservar, intercambiar o compartir con la comunidad.</p>
+      <div class="nights"><div><b>10</b><span>Te quedan 10 noches</span></div><div><b>24 dic</b><span>Vigencia 24 dic 2027</span></div></div>
+      <button class="primary" onclick="go('wallet')">Ver mis cupones</button>
+    </article>
+
+    <div class="sectionHead"><h2>Accesos rápidos</h2></div>
+    <div class="grid2">
+      <button class="quick" onclick="go('reservar')"><span class="ic">⌂</span><b>Reservar villa</b><span>Destinos en México y Europa</span></button>
+      <button class="quick" onclick="openIA()"><span class="ic">✦</span><b>Trobbu IA</b><span>Room service, vinos y ayuda</span></button>
+      <button class="quick" onclick="go('swap')"><span class="ic">⇄</span><b>Swap</b><span>Intercambia tu semana</span></button>
+      <button class="quick" onclick="go('wallet')"><span class="ic">◈</span><b>Mi wallet</b><span>Saldo y cashback interno</span></button>
+    </div>
+
+    <div class="sectionHead"><h2>Tendencia en tu villa</h2><button onclick="openIA('¿Qué es tendencia hoy?')">Preguntar a la IA</button></div>
+    <article class="card">
+      <div class="chips"><span class="chip">1 · Casa Madero 3V</span><span class="chip">2 · Mezcalita de maracuyá</span><span class="chip">3 · Aguachile verde</span></div>
+      <p class="muted">Lo más pedido aparece primero. La IA te recomienda según tu gusto, la ocasión y tu presupuesto.</p>
+      <button class="secondary" onclick="openIA('Dame opciones de vinos')">Ver recomendaciones con precios</button>
+    </article>
+  </section>
+
+  <!-- SWAP -->
+  <section class="view" id="view-swap">
+    <div class="pageHead"><small>Swap TROBBU</small><h1>Intercambia tu semana</h1><p>Publica tus noches y encuentra otra villa o destino con socios de la comunidad.</p></div>
+    <article class="card swapCard"><div class="swapOrb">⇄</div><h2>10 noches disponibles</h2><p class="muted">Vigencia 24 dic 2027. Tú decides qué intercambio aceptar.</p><button class="primary" onclick="toast('Tu semana quedó lista para intercambio')">Publicar mi semana</button></article>
+    <div class="sectionHead"><h2>Intercambios sugeridos</h2></div>
+    <article class="card reserva"><div class="thumb paris"></div><div><h3>Trobbu París</h3><p>Semana urbana · 2 recámaras<br>Intercambio sujeto a disponibilidad</p></div></article>
+  </section>
+
+  <!-- RESERVAR -->
+  <section class="view" id="view-reservar">
+    <div class="pageHead"><small>Reservar</small><h1>¿A dónde vas?</h1><p>Busca tu próxima villa y reserva con tus noches, cupones o saldo interno.</p></div>
+    <form class="search" onsubmit="event.preventDefault();filterDest()"><span>⌕</span><input id="destSearch" placeholder="Buscar destino o villa" oninput="filterDest()"><button>Buscar</button></form>
+    <div class="filters" role="tablist">
+      <button class="filter on" data-filter="todo" onclick="setFilter(this)">Todo</button>
+      <button class="filter" data-filter="mexico" onclick="setFilter(this)">México</button>
+      <button class="filter" data-filter="europa" onclick="setFilter(this)">Europa</button>
+    </div>
+    <div id="destList">
+      <article class="card dest" data-region="mexico" data-name="beach house costa yucatan yucatán playa">
+        <div class="photo beach"><span class="priceTag">Desde 3 noches</span><div><h3>Beach House</h3><p>Costa Yucatán · Frente al mar</p></div></div>
+        <div class="destBody"><div class="chips"><span class="chip">Alberca privada</span><span class="chip">Chef en villa</span><span class="chip">Trobbu IA</span></div>
+        <p class="muted">Amaneceres frente al mar, room service por voz y tu villa preparada según tus gustos.</p>
+        <div class="actions"><button class="ghost" onclick="toast('Beach House · Costa Yucatán')">Ver ubicación</button><button class="solid" onclick="reserve('Beach House · Costa Yucatán')">Ver detalles</button></div></div>
+      </article>
+      <article class="card dest" data-region="europa" data-name="trobbu paris parís francia europa">
+        <div class="photo paris"><span class="priceTag">Desde 4 noches</span><div><h3>Trobbu París</h3><p>París · Francia</p></div></div>
+        <div class="destBody"><div class="chips"><span class="chip">Barrio premium</span><span class="chip">Conserjería</span><span class="chip">Experiencias</span></div>
+        <p class="muted">Tu semana europea con conserjería, reservas y recomendaciones según tu perfil.</p>
+        <div class="actions"><button class="ghost" onclick="toast('Trobbu París · Francia')">Ver ubicación</button><button class="solid" onclick="reserve('Trobbu París')">Ver detalles</button></div></div>
+      </article>
+    </div>
+    <article class="card empty hidden" id="destEmpty"><div class="big">⌕</div><h3>Sin resultados</h3><p class="muted">Prueba con Beach House, París, México o Europa.</p></article>
+  </section>
+
+  <!-- RESERVAS -->
+  <section class="view" id="view-reservas">
+    <div class="pageHead"><small>Mis reservas</small><h1>Tu próxima estancia</h1><p>Consulta acceso, noches restantes y servicios de tu villa.</p></div>
+    <article class="card reserva"><div class="thumb beach"></div><div><span class="badge"><span class="dot"></span>Acceso activo</span><h3 style="margin-top:9px">Beach House · Costa Yucatán</h3><p>Te quedan 10 noches<br>Vigencia 24 dic 2027</p></div></article>
+    <div class="sectionHead"><h2>Durante tu estancia</h2></div>
+    <div class="grid2">
+      <button class="quick" onclick="openIA('¿Cuándo llegará mi pedido?')"><span class="ic">◷</span><b>Mi pedido</b><span>Estado y tiempo estimado</span></button>
+      <button class="quick" onclick="openIA('Necesito toallas')"><span class="ic">✦</span><b>Room service</b><span>Pide hablando con la IA</span></button>
+    </div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="view" id="view-wallet">
+    <div class="pageHead"><small>Wallet interna</small><h1>Cuponera TROBBU</h1><p>Saldo, cashback y cupones para usar dentro de TROBBU.</p></div>
+    <article class="walletHero"><small>SALDO INTERNO</small><div class="balance" id="balance">$2,450</div><span>Disponible para consumos y experiencias</span>
+      <div class="walletStats"><div><b>$380</b><span>Cashback</span></div><div><b>4</b><span>Cupones</span></div><div><b>10</b><span>Noches</span></div></div>
+    </article>
+    <div class="sectionHead"><h2>Mis cupones</h2><button onclick="toast('Cupones actualizados')">Actualizar</button></div>
+    <article class="card coupon"><span class="ticket">✦</span><div><b>Cashback villa</b><span>Aplica en room service</span></div><strong>$380</strong></article>
+    <article class="card coupon"><span class="ticket">♡</span><div><b>Experiencia en pareja</b><span>Cena o tour seleccionado</span></div><strong>15%</strong></article>
+    <article class="card coupon"><span class="ticket">⌂</span><div><b>Noche adicional</b><span>Según disponibilidad</span></div><strong>1 noche</strong></article>
+    <article class="card coupon"><span class="ticket">◎</span><div><b>Beneficio comunidad</b><span>Swap sin cargo interno</span></div><strong>Activo</strong></article>
+    <div class="sectionHead"><h2>Movimientos</h2></div>
+    <article class="card">
+      <div class="move"><span class="ic">＋</span><div><b>Cashback por estancia</b><span>Beneficio activo</span></div><strong class="plus">+$380</strong></div>
+      <div class="move"><span class="ic">✦</span><div><b>Room service</b><span>Pagado con saldo interno</span></div><strong class="minus">−$578</strong></div>
+      <div class="move"><span class="ic">◈</span><div><b>Recarga wallet</b><span>Método de pago guardado</span></div><strong class="plus">+$2,000</strong></div>
+      <div class="move"><span class="ic">♡</span><div><b>Cupón experiencia</b><span>Beneficio aplicado</span></div><strong class="plus">15%</strong></div>
+    </article>
+    <p class="muted" style="font-size:13px">La wallet interna es para consumos TROBBU. Los cargos reales se confirman antes de pagar.</p>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <div class="pageHead"><small>Ajustes</small><h1>Mi cuenta</h1><p>Perfil, cuponera, pagos y documentos de tu membresía.</p></div>
+    <article class="card profile"><div class="avatar">EG</div><div><h2>Esteban Jesús González</h2><p>Socio TROBBU · Acceso activo</p><span class="badge" style="margin-top:9px"><span class="dot"></span>10 noches · 24 dic 2027</span></div></article>
+    <article class="card menu">
+      <button onclick="toast('Información de perfil')"><span class="ic">◎</span><span><b>Información Perfil</b><span>Datos de socio y preferencias</span></span><span class="arr">›</span></button>
+      <button onclick="go('wallet')"><span class="ic">◈</span><span><b>Cuponera</b><span>Saldo, cashback y cupones</span></span><span class="arr">›</span></button>
+      <button onclick="toast('Perfil Comunidad')"><span class="ic">♡</span><span><b>Perfil Comunidad</b><span>Publicaciones e intercambios</span></span><span class="arr">›</span></button>
+      <button onclick="openPay()"><span class="ic">▭</span><span><b>Métodos Pago / Depósito</b><span>Google Pay, Apple Pay o tarjeta</span></span><span class="arr">›</span></button>
+      <button onclick="go('wallet')"><span class="ic">◷</span><span><b>Historial</b><span>Reservas, consumos y movimientos</span></span><span class="arr">›</span></button>
+      <button onclick="toast('Lenguaje: Español')"><span class="ic">Aa</span><span><b>Lenguaje</b><span>Español</span></span><span class="arr">›</span></button>
+      <button onclick="toast('Documentos de membresía')"><span class="ic">▤</span><span><b>Documentos</b><span>Contrato, accesos y comprobantes</span></span><span class="arr">›</span></button>
+    </article>
+    <button class="secondary" style="margin-top:16px" onclick="openIA('¿Qué te puedo pedir?')">Hablar con Trobbu IA</button>
+  </section>
+
+  <button class="iaFab" onclick="openIA()" aria-label="Abrir Trobbu IA">IA</button>
+  <nav class="bottomNav" aria-label="Navegación principal">
+    <button class="navBtn on" data-nav="inicio" onclick="go('inicio')"><i>⌂</i>Inicio</button>
+    <button class="navBtn" data-nav="swap" onclick="go('swap')"><i>⇄</i>Swap</button>
+    <button class="navBtn" data-nav="reservar" onclick="go('reservar')"><i>⌕</i>Reservar</button>
+    <button class="navBtn" data-nav="reservas" onclick="go('reservas')"><i>▤</i>Reservas</button>
+    <button class="navBtn" data-nav="ajustes" onclick="go('ajustes')"><i>⚙</i>Ajustes</button>
+  </nav>
+</main>
+
+<!-- MODAL BIENVENIDO / PAGO -->
+<div class="modalWrap open" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="modal">
+    <div class="orbMini">✦</div>
+    <h2 id="payTitle">Bienvenido a TROBBU</h2>
+    <p class="muted">Tu acceso está activo. Elige tu método de pago para room service, experiencias y recargas de wallet.</p>
+    <button class="payOpt on" onclick="choosePay(this,'Google Pay')"><span class="ic">G</span><span><b>Google Pay</b><span>Paga con tu tarjeta guardada</span></span><span class="check">✓</span></button>
+    <button class="payOpt" onclick="choosePay(this,'Apple Pay')"><span class="ic"></span><span><b>Apple Pay</b><span>Confirmación rápida y segura</span></span><span class="check">✓</span></button>
+    <button class="payOpt" onclick="choosePay(this,'Tarjeta')"><span class="ic">▭</span><span><b>Tarjeta</b><span>Crédito o débito</span></span><span class="check">✓</span></button>
+    <button class="payOpt" onclick="choosePay(this,'Saldo interno')"><span class="ic">◈</span><span><b>Saldo interno TROBBU</b><span>Usa cashback y cupones primero</span></span><span class="check">✓</span></button>
+    <button class="primary" style="margin-top:18px" onclick="savePay()">Guardar y entrar</button>
+    <button class="secondary" style="margin-top:10px" onclick="closePay()">Ahora no</button>
+  </div>
+</div>
+
+<!-- IA -->
+<div class="sheet" id="iaSheet" role="dialog" aria-modal="true" aria-label="Trobbu IA">
+  <div class="iaPanel">
+    <header class="iaHead"><div class="iaOrb">✦</div><div><h2>Trobbu IA</h2><p>Hábleme como a una persona</p></div><button class="close" onclick="closeIA()" aria-label="Cerrar">×</button></header>
+    <div class="chat" id="chat"></div>
+    <div class="quickChips">
+      <button onclick="ask('Dame opciones de vinos')">Vinos</button>
+      <button onclick="ask('¿Qué es tendencia hoy?')">Tendencia</button>
+      <button onclick="ask('Quiero cenar')">Cena</button>
+      <button onclick="ask('¿Cuándo llegará mi pedido?')">Mi pedido</button>
+      <button onclick="ask('Necesito toallas')">Toallas</button>
+      <button onclick="ask('¿Cuál es la clave del wifi?')">Wifi</button>
+    </div>
+    <form class="composer" onsubmit="event.preventDefault();sendChat()">
+      <button type="button" class="mic" onclick="listen()" aria-label="Hablar">●</button>
+      <input id="chatInput" placeholder="Pregúnteme lo que necesite…" autocomplete="off">
+      <button aria-label="Enviar">↑</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let payMethod=localStorage.getItem('trobbu_pay')||'Google Pay', toastTimer;
+function go(name){
+  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+  const navName=name==='wallet'?'ajustes':name;
+  $$('.navBtn').forEach(b=>b.classList.toggle('on',b.dataset.nav===navName));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function setFilter(btn){$$('.filter').forEach(b=>b.classList.toggle('on',b===btn));filterDest()}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filterDest(){
+  const q=norm($('#destSearch').value.trim()), f=$('.filter.on').dataset.filter;let visible=0;
+  $$('#destList .dest').forEach(card=>{
+    const ok=(f==='todo'||card.dataset.region===f)&&(!q||norm(card.dataset.name).includes(q));
+    card.classList.toggle('hidden',!ok);if(ok)visible++;
+  });
+  $('#destEmpty').classList.toggle('hidden',visible>0);
+}
+function reserve(name){toast(name+' · revisa fechas y noches');setTimeout(()=>go('reservas'),650)}
+function openPay(){$('#payModal').classList.add('open')}
+function closePay(){$('#payModal').classList.remove('open')}
+function choosePay(btn,method){payMethod=method;$$('.payOpt').forEach(b=>b.classList.toggle('on',b===btn))}
+function savePay(){localStorage.setItem('trobbu_pay',payMethod);closePay();toast('Método guardado: '+payMethod)}
+$('#payModal').addEventListener('click',e=>{if(e.target.id==='payModal')closePay()});
+
+/* Trobbu IA: FAQ + catálogo tendencia, una sola experiencia */
+const catalog=[
+ {name:'Casa Madero 3V',type:'vino',price:578,note:'tinto mexicano, el más pedido en la villa'},
+ {name:'Monte Xanic Selección',type:'vino',price:935,note:'tinto premium de Baja California'},
+ {name:'Mariatinto',type:'vino',price:875,note:'tinto suave para cenar'},
+ {name:'Freixenet Cordón Negro',type:'vino',price:527,note:'espumoso para brindar'},
+ {name:'Mezcalita de maracuyá',type:'coctel',price:290,note:'tendencia de coctelería'},
+ {name:'Margarita clásica',type:'coctel',price:260,note:'fresca, con sal de gusano opcional'},
+ {name:'Aguachile verde',type:'comida',price:460,note:'mariscos, picante al gusto'},
+ {name:'Tacos de rib eye',type:'comida',price:380,note:'para compartir en la villa'},
+ {name:'Tiramisú',type:'postre',price:240,note:'cierre dulce de la cena'}
+];
+const money=n=>'$'+n.toLocaleString('es-MX')+' final';
+function options(type){
+  return catalog.filter(x=>x.type===type).map((x,i)=>(i+1)+'. <b>'+x.name+'</b> — '+money(x.price)+' · '+x.note).join('<br>');
+}
+function answer(raw){
+  const q=norm(raw);
+  if(/vino|tinto|blanco|espumoso|champagne|brindar/.test(q))return 'Claro. Primero lo que más se pide aquí:<br>'+options('vino')+'<br>¿Lo quiere para cenar, brindar o algo más ligero?';
+  if(/coctel|mezcalita|margarita|paloma|negroni/.test(q))return 'En coctelería, tendencia primero:<br>'+options('coctel')+'<br>¿Lo prefiere fresco, ahumado o clásico?';
+  if(/cenar|comida|hambre|marisco|aguachile|taco/.test(q))return 'Para cenar le recomiendo:<br>'+options('comida')+'<br>Y de postre: '+options('postre')+'<br>¿Se lo agrego a su cuenta de villa?';
+  if(/tendencia|mas pedido|recomienda|recomendacion/.test(q))return 'Hoy en su villa va primero <b>Casa Madero 3V</b> ('+money(578)+'), luego la <b>mezcalita de maracuyá</b> ('+money(290)+') y el <b>aguachile verde</b> ('+money(460)+'). ¿Quiere que le arme una cena completa?';
+  if(/cuando.*(lleg|pedido)|cuanto falta|estado.*pedido|mi pedido/.test(q))return 'Su pedido está <b>en preparación</b> y el equipo estima <b>15 a 25 minutos</b>. En cuanto salga hacia su villa, aquí mismo le aviso. ¿Quiere agregar algo mientras tanto?';
+  if(/toalla|limpieza|amenidad/.test(q))return 'Claro, pido <b>toallas y amenidades</b> para su villa ahora mismo. El equipo confirma la entrega en unos minutos. ¿Necesita también limpieza completa?';
+  if(/wifi|internet|clave/.test(q))return 'La red de su villa aparece en su tarjeta de bienvenida y en Mi cuenta. Por seguridad no comparto la clave por chat; si no la encuentra, el equipo se la confirma al instante.';
+  if(/cuenta|saldo|cashback|cupon|wallet|cuanto llevo/.test(q))return 'En su wallet interna tiene <b>$2,450 de saldo</b>, <b>$380 de cashback</b> y <b>4 cupones</b>. Puede usarlos en room service y experiencias.';
+  if(/pago|pagar|google pay|apple pay|tarjeta/.test(q))return 'Puede pagar con <b>Google Pay, Apple Pay, tarjeta o saldo interno</b>. Antes de cualquier cargo le muestro el precio final para confirmar.';
+  if(/noche|vigencia|acceso|beneficio/.test(q))return 'Su acceso está <b>activo</b>: le quedan <b>10 noches</b>, con vigencia al <b>24 dic 2027</b>.';
+  if(/reservar|beach house|paris|destino/.test(q))return 'Tiene <b>Beach House · Costa Yucatán</b> y <b>Trobbu París</b> en Reservar. ¿Prefiere playa en México o semana en Europa?';
+  if(/gracias/.test(q))return 'Con gusto. Aquí sigo para su villa: comida, vinos, toallas, transporte o lo que necesite.';
+  if(/que.*puedo pedir|ayuda|opciones/.test(q))return 'Pregúnteme como a una persona: “¿qué vinos tienes?”, “quiero cenar”, “¿cuándo llega mi pedido?”, “necesito toallas” o “¿cuánto saldo tengo?”.';
+  return 'Claro, le ayudo con eso. Puedo recomendarle vinos y comida con precio final, revisar su pedido, pedir toallas o consultar su saldo. ¿Qué necesita primero?';
+}
+let iaOpened=false;
+function addMsg(text,who='ia'){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;$('#chat').appendChild(d);$('#chat').scrollTop=$('#chat').scrollHeight}
+function openIA(question){
+  $('#iaSheet').classList.add('open');
+  if(!iaOpened){iaOpened=true;addMsg('Hola, Esteban. Soy <b>Trobbu IA</b>. Hoy lo más pedido en su villa es <b>Casa Madero 3V</b>. Pregúnteme por vinos, cena, su pedido, toallas o su saldo.')}
+  if(question)setTimeout(()=>ask(question),180);
+}
+function closeIA(){$('#iaSheet').classList.remove('open')}
+function ask(text){addMsg(text.replace(/</g,'&lt;'),'me');setTimeout(()=>addMsg(answer(text)),420)}
+function sendChat(){const input=$('#chatInput'),text=input.value.trim();if(!text)return;input.value='';ask(text)}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Micrófono no disponible aquí; escríbame su pregunta');$('#chatInput').focus();return}
+  const rec=new SR();rec.lang='es-MX';rec.interimResults=true;
+  rec.onresult=e=>{const text=[...e.results].map(r=>r[0].transcript).join('');$('#chatInput').value=text;if(e.results[e.results.length-1].isFinal){$('#chatInput').value='';ask(text)}};
+  rec.onerror=()=>toast('No alcancé a escucharle; inténtelo otra vez');
+  rec.start();toast('Escuchando…');
+}
+$('#iaSheet').addEventListener('click',e=>{if(e.target.id==='iaSheet')closeIA()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeIA();closePay()}});
+</script>
+</body>
+</html>
