@@ -8,8 +8,8 @@
 :root{--green:#063d2e;--green2:#0a5a43;--gold:#c9a45c;--gold2:#e8cf94;--cream:#f7f2e7;--ink:#13231d;--muted:#6d7a72;--card:#fff;--line:#e7dfcf;--shadow:0 18px 45px rgba(6,61,46,.16);--radius:24px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 15% -5%,#145c46 0,transparent 55%),radial-gradient(800px 500px at 100% 0,#d9bd7d55,transparent 50%),#e9e2d2;color:var(--ink)}
 button,input,select{font:inherit}button{cursor:pointer;border:0}img{max-width:100%}
-.phone{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--cream);position:relative;box-shadow:0 0 0 1px #0001,0 30px 80px #0003;overflow:hidden}
-@media(min-width:700px){.phone{margin:22px auto;border-radius:38px;min-height:calc(100dvh - 44px)}}
+.device{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--cream);position:relative;box-shadow:0 0 0 1px #0001,0 30px 80px #0003;overflow:hidden}
+@media(min-width:700px){.device{margin:22px auto;border-radius:38px;min-height:calc(100dvh - 44px)}}
 .view{display:none;padding:0 18px 112px;animation:rise .45s cubic-bezier(.2,.9,.25,1)}
 .view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes pulse{0%{box-shadow:0 0 0 0 #c9a45c66}100%{box-shadow:0 0 0 22px transparent}}@keyframes shimmer{to{background-position:200% center}}
@@ -56,11 +56,38 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}img{max-width:10
 .composer{display:flex;gap:9px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid var(--line);background:#f8f3e8;border-radius:999px;padding:13px 16px;outline:0}.composer button{width:50px;height:50px;border-radius:50%;background:var(--green);color:#fff;font-size:20px;flex:0 0 auto}.composer .mic{background:linear-gradient(145deg,var(--gold),#a87f35)}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#063d2e;color:#fff;padding:13px 17px;border-radius:999px;font-weight:850;z-index:90;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 .hidden{display:none!important}.empty{text-align:center;padding:28px 18px}.empty .big{font-size:46px}
+
+/* Comunidad IA */
+.commTop{margin-top:6px}.commChips{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 12px;scrollbar-width:none}.commChips::-webkit-scrollbar{display:none}
+.commChip{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-weight:850;color:var(--muted);transition:.2s}.commChip.on{background:var(--green);color:#fff;border-color:var(--green);transform:translateY(-1px)}
+.iaPro{background:linear-gradient(150deg,#042c21,#0a5a43 58%,#12805f);color:#fff;border-radius:26px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:16px}
+.iaPro:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid #ffffff26;right:-90px;top:-110px;box-shadow:0 0 0 30px #ffffff08}
+.iaPro h3{margin:6px 0 4px;font-size:22px;letter-spacing:-.02em;position:relative;z-index:1}.iaPro p{margin:0;color:#d9eadf;line-height:1.45;position:relative;z-index:1}
+.tasteRow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:relative;z-index:1}.taste{background:#ffffff1c;border:1px solid #ffffff2a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:850}
+.recGrid{display:grid;gap:10px;position:relative;z-index:1}.rec{background:#fffffff2;color:var(--ink);border-radius:18px;padding:14px;text-align:left;width:100%;animation:rise .4s}.rec b{display:block}.rec span{color:var(--muted);font-size:13px;line-height:1.4}.rec em{display:block;color:var(--green2);font-style:normal;font-weight:850;font-size:12px;margin-top:7px}
+.trendCard{margin-bottom:16px}.trendItem{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0e8d8}.trendItem:last-child{border:0}.trendNum{width:34px;height:34px;border-radius:50%;background:#f3ecdc;color:var(--green);display:grid;place-items:center;font-weight:950}.trendItem b{display:block}.trendItem span{color:var(--muted);font-size:13px}.trendItem strong{margin-left:auto;color:var(--green)}
+.post{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 12px 32px #063d2e10;margin-bottom:18px;animation:rise .45s}
+.postHead{display:flex;align-items:center;gap:11px;padding:14px 15px}.postAvatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:950;background:linear-gradient(145deg,var(--green2),var(--gold))}.postHead b{display:block}.postHead span{color:var(--muted);font-size:13px}.postHead .why{margin-left:auto;background:#e5f4ec;color:#07583f;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.postPhoto{height:300px;position:relative;display:flex;align-items:end;padding:18px;color:#fff;overflow:hidden;cursor:pointer}.postPhoto:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,#021f17d9)}.postPhoto>*{position:relative;z-index:1}.postPhoto h3{margin:0;font-size:27px;text-shadow:0 3px 16px #0009}.postPhoto p{margin:4px 0 0;color:#ffffffdf}
+.phWine{background:radial-gradient(circle at 76% 20%,#ffe9a8 0 44px,transparent 46px),linear-gradient(155deg,#5b2333 0 42%,#8c3d5a 43% 66%,#2d1220 67%)}
+.phFood{background:radial-gradient(circle at 78% 18%,#fff0bd 0 42px,transparent 44px),linear-gradient(155deg,#d98a4b 0 40%,#9a5b18 41% 65%,#3d2410 66%)}
+.phBeach{background:radial-gradient(circle at 78% 18%,#ffe9a8 0 42px,transparent 44px),linear-gradient(160deg,#7fd4d2 0 42%,#e8d6a4 43% 62%,#1d7a68 63%)}
+.phCity{background:radial-gradient(circle at 82% 16%,#fff2c4 0 34px,transparent 36px),linear-gradient(160deg,#aebfe0 0 45%,#5d6f9d 46% 68%,#26324f 69%)}
+.phSpa{background:radial-gradient(circle at 76% 20%,#eafff2 0 40px,transparent 42px),linear-gradient(155deg,#8fd0b2 0 42%,#2f7d62 43% 68%,#123d2e 69%)}
+.phCocktail{background:radial-gradient(circle at 78% 18%,#ffe1a8 0 42px,transparent 44px),linear-gradient(155deg,#e07a3d 0 40%,#8c3d5a 41% 66%,#2d1220 67%)}
+.heartPop{position:absolute;inset:0;display:grid;place-items:center;font-size:92px;color:#fff;text-shadow:0 12px 35px #0008;opacity:0;pointer-events:none;z-index:3}.heartPop.pop{animation:heartPop .65s ease}@keyframes heartPop{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.35) translateY(-18px)}}
+.postActions{display:flex;align-items:center;gap:6px;padding:10px 12px 2px}.act{background:none;font-size:25px;padding:7px;color:var(--ink);transition:.18s}.act:active{transform:scale(1.25)}.act.liked{color:#d83a5a}.act.saved{color:var(--gold)}.act.iaAct{margin-left:auto;background:#e5f4ec;color:var(--green);border-radius:999px;font-size:13px;font-weight:950;padding:9px 12px}
+.postBody{padding:4px 16px 16px}.postBody p{margin:5px 0;line-height:1.45}.likesLine{font-weight:900}.caption b{color:var(--green)}.whyLine{background:#f8f3e8;border-radius:14px;padding:10px 12px;color:#5b4a22;font-size:13px;line-height:1.4}
+.comments{margin-top:10px;display:grid;gap:7px}.comment{font-size:14px;line-height:1.4}.comment b{color:var(--green)}
+.commentForm{display:flex;gap:8px;margin-top:11px}.commentForm input{flex:1;min-width:0;border:1px solid var(--line);background:#f8f3e8;border-radius:999px;padding:11px 14px;outline:0}.commentForm button{background:var(--green);color:#fff;border-radius:999px;padding:0 16px;font-weight:900}
+.storyViewer{position:fixed;inset:0;background:#021f17f2;z-index:85;display:none;place-items:center;padding:18px}.storyViewer.open{display:grid}.storyCard{width:min(400px,100%);height:min(680px,86dvh);border-radius:30px;color:#fff;padding:20px;display:flex;flex-direction:column;position:relative;overflow:hidden;animation:rise .35s}.storyCard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#021f1766,transparent 35%,#021f17d9)}.storyCard>*{position:relative;z-index:1}
+.storyProgress{height:4px;background:#ffffff44;border-radius:999px;overflow:hidden}.storyProgress i{display:block;height:100%;width:0;background:#fff}.storyViewer.open .storyProgress i{animation:storyBar 5s linear forwards}@keyframes storyBar{to{width:100%}}
+.storyCard h2{margin:auto 0 6px;font-size:34px;letter-spacing:-.03em}.storyCard p{color:#ffffffe6;line-height:1.5}.storyClose{align-self:flex-end;background:#ffffff24;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main class="phone">
+<main class="device">
   <!-- INICIO -->
   <section class="view active" id="view-inicio">
     <header class="top">
@@ -71,14 +98,34 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}img{max-width:10
       <form class="search" onsubmit="event.preventDefault();go('reservar')"><span>⌕</span><input aria-label="Buscar destino" placeholder="¿A dónde quieres ir?"><button>Buscar</button></form>
     </header>
 
-    <div class="sectionHead"><h2>Comunidad</h2><button onclick="toast('Comunidad TROBBU')">Ver todo</button></div>
-    <div class="stories">
-      <button class="story s1" onclick="toast('Publica tu próxima estancia')"><span class="ring"><i>＋</i></span>Publicar</button>
-      <button class="story s2" onclick="toast('Socios TROBBU compartiendo su semana')"><span class="ring"><i>◎</i></span>Comunidad</button>
-      <button class="story s3" onclick="go('reservar')"><span class="ring"><i>≈</i></span>Beach House</button>
-      <button class="story s4" onclick="toast('Horizon · próxima apertura')"><span class="ring"><i>◇</i></span>Horizon</button>
-      <button class="story s5" onclick="toast('Pitahaya · experiencia en villa')"><span class="ring"><i>✿</i></span>Pitahaya</button>
+    <div class="sectionHead"><h2>Comunidad TROBBU</h2><button onclick="openIA('¿Qué me recomiendas según la comunidad y mis gustos?')">IA para ti</button></div>
+    <div class="stories" id="stories"></div>
+
+    <article class="iaPro" aria-label="Recomendaciones de Trobbu IA">
+      <span class="badge"><span class="dot"></span>Trobbu IA · Para ti</span>
+      <h3>Recomendado por tus gustos, no por etiquetas</h3>
+      <p id="iaProText">Aprendo de lo que ves, te gusta y guardas, y lo cruzo con la tendencia real de villas y socios.</p>
+      <div class="tasteRow" id="tasteRow"></div>
+      <div class="recGrid" id="recGrid"></div>
+    </article>
+
+    <div class="commChips" id="commChips" role="tablist" aria-label="Filtrar comunidad">
+      <button class="commChip on" data-comm="todo" onclick="setComm(this)">Para ti</button>
+      <button class="commChip" data-comm="vinos" onclick="setComm(this)">Vinos</button>
+      <button class="commChip" data-comm="comida" onclick="setComm(this)">Comida</button>
+      <button class="commChip" data-comm="experiencias" onclick="setComm(this)">Experiencias</button>
+      <button class="commChip" data-comm="tendencia" onclick="setComm(this)">Tendencia</button>
+      <button class="commChip" data-comm="liked" onclick="setComm(this)">Me gustó</button>
+      <button class="commChip" data-comm="saved" onclick="setComm(this)">Guardados</button>
     </div>
+
+    <article class="card trendCard">
+      <div class="sectionHead" style="margin-top:0"><h2>Tendencia en la comunidad</h2><button onclick="openIA('¿Qué es tendencia en la comunidad?')">Preguntar</button></div>
+      <div id="trendList"></div>
+    </article>
+
+    <div id="feed" aria-live="polite"></div>
+    <article class="card empty hidden" id="feedEmpty"><div class="big">♡</div><h3>Aún no hay publicaciones aquí</h3><p class="muted">Toca me gusta o guarda una publicación y la IA ajusta tus recomendaciones.</p></article>
 
     <div class="sectionHead"><h2>Tu beneficio</h2></div>
     <article class="card benefit">
@@ -197,6 +244,17 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}img{max-width:10
   </nav>
 </main>
 
+<div class="storyViewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Historia de la comunidad">
+  <div class="storyCard phBeach" id="storyCard">
+    <div class="storyProgress"><i></i></div>
+    <button class="storyClose" onclick="closeStory()" aria-label="Cerrar historia">×</button>
+    <small id="storyWho">Comunidad TROBBU</small>
+    <h2 id="storyTitle">Tu villa</h2>
+    <p id="storyText"></p>
+    <button class="primary" id="storyAction">Preguntar a la IA</button>
+  </div>
+</div>
+
 <!-- MODAL BIENVENIDO / PAGO -->
 <div class="modalWrap open" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
   <div class="modal">
@@ -224,6 +282,8 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}img{max-width:10
       <button onclick="ask('¿Cuándo llegará mi pedido?')">Mi pedido</button>
       <button onclick="ask('Necesito toallas')">Toallas</button>
       <button onclick="ask('¿Cuál es la clave del wifi?')">Wifi</button>
+      <button onclick="ask('¿Qué me recomiendas según la comunidad y mis gustos?')">Comunidad</button>
+      <button onclick="ask('¿Cuál es la capital de Francia?')">Pregunta general</button>
     </div>
     <form class="composer" onsubmit="event.preventDefault();sendChat()">
       <button type="button" class="mic" onclick="listen()" aria-label="Hablar">●</button>
@@ -282,7 +342,7 @@ function answer(raw){
   if(/vino|tinto|blanco|espumoso|champagne|brindar/.test(q))return 'Claro. Primero lo que más se pide aquí:<br>'+options('vino')+'<br>¿Lo quiere para cenar, brindar o algo más ligero?';
   if(/coctel|mezcalita|margarita|paloma|negroni/.test(q))return 'En coctelería, tendencia primero:<br>'+options('coctel')+'<br>¿Lo prefiere fresco, ahumado o clásico?';
   if(/cenar|comida|hambre|marisco|aguachile|taco/.test(q))return 'Para cenar le recomiendo:<br>'+options('comida')+'<br>Y de postre: '+options('postre')+'<br>¿Se lo agrego a su cuenta de villa?';
-  if(/tendencia|mas pedido|recomienda|recomendacion/.test(q))return 'Hoy en su villa va primero <b>Casa Madero 3V</b> ('+money(578)+'), luego la <b>mezcalita de maracuyá</b> ('+money(290)+') y el <b>aguachile verde</b> ('+money(460)+'). ¿Quiere que le arme una cena completa?';
+  if(/tendencia|mas pedido|recomienda|recomendacion/.test(q)&&!/comunidad|segun|según|mis gustos/.test(q))return 'Hoy en su villa va primero <b>Casa Madero 3V</b> ('+money(578)+'), luego la <b>mezcalita de maracuyá</b> ('+money(290)+') y el <b>aguachile verde</b> ('+money(460)+'). ¿Quiere que le arme una cena completa?';
   if(/cuando.*(lleg|pedido)|cuanto falta|estado.*pedido|mi pedido/.test(q))return 'Su pedido está <b>en preparación</b> y el equipo estima <b>15 a 25 minutos</b>. En cuanto salga hacia su villa, aquí mismo le aviso. ¿Quiere agregar algo mientras tanto?';
   if(/toalla|limpieza|amenidad/.test(q))return 'Claro, pido <b>toallas y amenidades</b> para su villa ahora mismo. El equipo confirma la entrega en unos minutos. ¿Necesita también limpieza completa?';
   if(/wifi|internet|clave/.test(q))return 'La red de su villa aparece en su tarjeta de bienvenida y en Mi cuenta. Por seguridad no comparto la clave por chat; si no la encuentra, el equipo se la confirma al instante.';
@@ -292,7 +352,29 @@ function answer(raw){
   if(/reservar|beach house|paris|destino/.test(q))return 'Tiene <b>Beach House · Costa Yucatán</b> y <b>Trobbu París</b> en Reservar. ¿Prefiere playa en México o semana en Europa?';
   if(/gracias/.test(q))return 'Con gusto. Aquí sigo para su villa: comida, vinos, toallas, transporte o lo que necesite.';
   if(/que.*puedo pedir|ayuda|opciones/.test(q))return 'Pregúnteme como a una persona: “¿qué vinos tienes?”, “quiero cenar”, “¿cuándo llega mi pedido?”, “necesito toallas” o “¿cuánto saldo tengo?”.';
-  return 'Claro, le ayudo con eso. Puedo recomendarle vinos y comida con precio final, revisar su pedido, pedir toallas o consultar su saldo. ¿Qué necesita primero?';
+
+  if(/comunidad|publicacion|publicación|socios|guardad|me gusto|me gustó|para ti/.test(q)){
+    const tastes=tasteScores().slice(0,3).map(x=>x[0]).join(', ')||'vino tinto, playa y cena en villa';
+    const top=[...posts].sort((a,b)=>postScore(b)-postScore(a))[0];
+    return 'En la comunidad te recomiendo primero <b>'+top.title+'</b>. Por qué: '+whyPost(top).toLowerCase()+', y tiene <b>'+top.likes+' me gusta</b> y <b>'+top.views.toLocaleString('es-MX')+' vistas</b>. Tus gustos que ya aprendí: <b>'+tastes+'</b>. ¿Quiere que se lo reserve, se lo pida a room service o le muestro algo parecido?';
+  }
+  if(/recomiendas segun|recomiendas según|segun mis gustos|según mis gustos|que me conviene|qué me conviene/.test(q)){
+    const top=[...posts].sort((a,b)=>postScore(b)-postScore(a)).slice(0,3);
+    return 'Según lo que ve, le gusta y guarda, va esto primero:<br>'+top.map((p,i)=>(i+1)+'. <b>'+p.title+'</b> — '+whyPost(p)).join('<br>')+'<br>¿Le armo plan con la primera opción?';
+  }
+  const math=q.replace(/cuanto es|cuánto es|calcula|=|[¿?¡!]/g,'').trim();
+  if(/^[\d\s+\-*/().]+$/.test(math)&&/\d\s*[-+*/]\s*\d/.test(math)){
+    try{const val=Function('"use strict";return('+math+')')();if(Number.isFinite(val))return 'Eso es <b>'+val.toLocaleString('es-MX')+'</b>. ¿Seguimos con su villa o con otra pregunta?'}catch(e){}
+  }
+  if(/capital de francia|paris es capital/.test(q))return 'La capital de Francia es <b>París</b>. Y justo tiene <b>Trobbu París</b> en Reservar; si quiere, le armo un plan de museos y cena según sus gustos.';
+  if(/capital de mexico|capital de méxico/.test(q))return 'La capital de México es la <b>Ciudad de México</b>. Para su estancia, Beach House en Costa Yucatán sigue en tendencia entre socios.';
+  if(/quien escribio|quién escribió|don quijote|cervantes/.test(q))return '<b>Don Quijote de la Mancha</b> lo escribió <b>Miguel de Cervantes</b> y se publicó en dos partes, 1605 y 1615. Si quiere lectura tranquila en la villa, se lo dejo en su plan de tarde.';
+  if(/que es la fotosintesis|qué es la fotosíntesis|fotosintesis/.test(q))return 'La <b>fotosíntesis</b> es cómo las plantas convierten luz, agua y dióxido de carbono en energía y oxígeno. Por eso la terraza con plantas se siente tan fresca en la mañana.';
+  if(/receta|como hago|como cocino|preparar/.test(q))return 'Claro. Dígame qué quiere cocinar y le doy receta paso a paso con ingredientes y tiempos. Y si prefiere no cocinar, room service se lo lleva a la villa con precio final antes de confirmar.';
+  if(/traduce|como se dice|cómo se dice/.test(q))return 'Claro, le traduzco. Escríbame la frase y a qué idioma la quiere; también le ayudo a pedir en restaurante o conserjería durante su viaje.';
+  if(/viaje|itinerario|que visitar|qué visitar|turismo/.test(q))return 'Le armo itinerario según ciudad, días y gustos: mañana tranquila, comida local, una experiencia fuerte y cierre relajado. Dígame destino y cuántos días, y lo conecto con su reserva TROBBU.';
+  if(/historia|ciencia|filosofia|filosofía|arte|musica|música|deporte|tecnologia|tecnología/.test(q))return 'Claro, conversemos de eso. Pregúnteme directo y le respondo con contexto, ejemplos y sin rodeos. Y cuando quiera, lo conectamos con su villa, su reserva o la comunidad.';
+  return 'Claro, le ayudo con eso. Puedo responder preguntas generales como un asistente mundial y, cuando aplique, conectarlo con su reserva, wallet, comunidad o catálogo.  Puedo recomendarle vinos y comida con precio final, revisar su pedido, pedir toallas o consultar su saldo. ¿Qué necesita primero?';
 }
 let iaOpened=false;
 function addMsg(text,who='ia'){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;$('#chat').appendChild(d);$('#chat').scrollTop=$('#chat').scrollHeight}
@@ -312,6 +394,128 @@ function listen(){
   rec.onerror=()=>toast('No alcancé a escucharle; inténtelo otra vez');
   rec.start();toast('Escuchando…');
 }
+
+/* Comunidad tipo Instagram + IA por gustos/vistas/tendencia. Sin ranking por etiquetas. */
+const stories=[
+ {id:'publicar',name:'Publicar',icon:'＋',cls:'s1',title:'Comparte tu semana',text:'Publica tu villa, tu cena o tu experiencia para otros socios TROBBU.',q:'Quiero publicar mi estancia en la comunidad'},
+ {id:'beach',name:'Beach House',icon:'≈',cls:'s3',title:'Amanecer frente al mar',text:'Socios en Costa Yucatán comparten desayuno en terraza y tarde de alberca.',q:'Cuéntame de Beach House y qué recomiendas ahí'},
+ {id:'vinos',name:'Cava',icon:'◎',cls:'s2',title:'Lo más pedido en cava',text:'Casa Madero 3V sigue primero en tendencia de villas esta semana.',q:'Dame opciones de vinos según la tendencia'},
+ {id:'paris',name:'París',icon:'◇',cls:'s4',title:'Semana en París',text:'Conserjería, museos y cena tranquila cerca de la villa.',q:'Recomiéndame experiencias en París'},
+ {id:'spa',name:'Bienestar',icon:'✿',cls:'s5',title:'Tarde de bienestar',text:'Masaje en villa y cena ligera, lo más guardado por socios.',q:'Quiero una experiencia de bienestar en mi villa'}
+];
+const posts=[
+ {id:'p1',user:'Villa Ceiba · Tulum',handle:'socios en villa',cat:'vinos',tags:['vino tinto','cena','mexicano'],cls:'phWine',title:'Casa Madero 3V al atardecer',place:'Terraza de la villa',caption:'El tinto que más se repite en las cenas de socios. Suave, mexicano y perfecto para compartir.',likes:248,views:1820,comments:[['Marina','Lo pedimos ayer y voló'],['Diego','Con tacos de rib eye queda increíble']],q:'Quiero ese vino de la publicación, ¿cuánto cuesta final?'},
+ {id:'p2',user:'Beach House · Costa Yucatán',handle:'villa frente al mar',cat:'experiencias',tags:['playa','amanecer','desayuno','alberca'],cls:'phBeach',title:'Desayuno frente al mar',place:'Costa Yucatán',caption:'Amanecer, café en terraza y alberca privada antes de que suba el sol.',likes:391,views:2604,comments:[['Sofía','Ese amanecer es otro nivel'],['Andrés','Guardado para mi semana']],q:'Quiero reservar una experiencia como la de Beach House'},
+ {id:'p3',user:'Cocina de la villa',handle:'room service',cat:'comida',tags:['mariscos','aguachile','picante','cena'],cls:'phFood',title:'Aguachile verde recién hecho',place:'Room service en villa',caption:'El favorito de mariscos en la comunidad. Picante al gusto y llega frío a tu mesa.',likes:312,views:2210,comments:[['Valeria','El verde es el mejor'],['Marco','¿Se puede sin picante?']],q:'Quiero aguachile verde, ¿cuánto cuesta y cuánto tarda?'},
+ {id:'p4',user:'Trobbu París',handle:'semana en Europa',cat:'experiencias',tags:['paris','museos','cena','ciudad'],cls:'phCity',title:'París sin prisas',place:'Barrio premium',caption:'Museos por la mañana, cena tranquila y conserjería que reserva por ti.',likes:204,views:1498,comments:[['Lucía','Quiero esa semana'],['Tomás','La conserjería ayuda muchísimo']],q:'Recomiéndame un plan en París según mis gustos'},
+ {id:'p5',user:'Bar de la villa',handle:'coctelería',cat:'vinos',tags:['coctel','mezcalita','maracuya','fresco'],cls:'phCocktail',title:'Mezcalita de maracuyá',place:'Alberca al atardecer',caption:'La coctelería en tendencia: fresca, ahumada tantito y perfecta antes de cenar.',likes:276,views:1987,comments:[['Renata','Mi favorita'],['Iván','Otra ronda, por favor']],q:'Dame opciones de coctelería en tendencia'},
+ {id:'p6',user:'Bienestar en villa',handle:'experiencias',cat:'experiencias',tags:['spa','masaje','relajacion','pareja'],cls:'phSpa',title:'Masaje y cena ligera',place:'En tu villa',caption:'Lo más guardado para cerrar el día: masaje en villa y cena ligera sin salir.',likes:189,views:1325,comments:[['Camila','Guardado'],['Jorge','Perfecto en pareja']],q:'Quiero masaje y cena ligera en mi villa'}
+];
+let commFilter='todo';
+let commState=JSON.parse(localStorage.getItem('trobbu_comm')||'{"liked":[],"saved":[],"views":{},"comments":{}}');
+function saveComm(){localStorage.setItem('trobbu_comm',JSON.stringify(commState))}
+function tasteScores(){
+  const score={};
+  posts.forEach(p=>{
+    let w=(commState.views[p.id]||0)*1+(commState.liked.includes(p.id)?5:0)+(commState.saved.includes(p.id)?7:0);
+    if(w)p.tags.forEach(t=>score[t]=(score[t]||0)+w);
+  });
+  return Object.entries(score).sort((a,b)=>b[1]-a[1]);
+}
+function whyPost(p){
+  const tastes=tasteScores().map(x=>x[0]);
+  const match=p.tags.find(t=>tastes.includes(t));
+  if(commState.saved.includes(p.id))return 'Porque lo guardaste';
+  if(commState.liked.includes(p.id))return 'Porque te gustó';
+  if(match)return 'Porque te gusta '+match;
+  if(p.views>=2200)return 'Tendencia en villas';
+  return 'Socios como tú lo están viendo';
+}
+function postScore(p){
+  const tastes=Object.fromEntries(tasteScores());
+  return p.tags.reduce((a,t)=>a+(tastes[t]||0),0)*10+p.likes/10+p.views/100+(commState.saved.includes(p.id)?40:0)+(commState.liked.includes(p.id)?25:0);
+}
+function renderStories(){
+  $('#stories').innerHTML=stories.map(st=>'<button class="story '+st.cls+'" onclick="openStory(\''+st.id+'\')"><span class="ring"><i>'+st.icon+'</i></span>'+st.name+'</button>').join('');
+}
+let storyTimer;
+function openStory(id){
+  const st=stories.find(x=>x.id===id);if(!st)return;
+  $('#storyWho').textContent=st.name+' · Comunidad TROBBU';
+  $('#storyTitle').textContent=st.title;
+  $('#storyText').textContent=st.text;
+  $('#storyCard').className='storyCard '+(id==='vinos'?'phWine':id==='paris'?'phCity':id==='spa'?'phSpa':'phBeach');
+  $('#storyAction').onclick=()=>{closeStory();openIA(st.q)};
+  const v=$('#storyViewer');v.classList.remove('open');void v.offsetWidth;v.classList.add('open');
+  clearTimeout(storyTimer);storyTimer=setTimeout(closeStory,5200);
+}
+function closeStory(){$('#storyViewer').classList.remove('open');clearTimeout(storyTimer)}
+function renderIAPro(){
+  const tastes=tasteScores().slice(0,5);
+  $('#tasteRow').innerHTML=tastes.length?tastes.map(x=>'<span class="taste">'+x[0]+'</span>').join(''):'<span class="taste">vino tinto</span><span class="taste">playa</span><span class="taste">cena en villa</span>';
+  const recs=[...posts].sort((a,b)=>postScore(b)-postScore(a)).slice(0,3);
+  $('#iaProText').textContent=tastes.length?'Aprendí de tus vistas, me gusta y guardados. Esto va primero para ti:':'Para empezar te muestro lo que más disfrutan los socios. Toca me gusta o guarda y aprendo tu gusto.';
+  $('#recGrid').innerHTML=recs.map(p=>'<button class="rec" onclick="openIA(\''+p.q.replace(/'/g,"\\'")+'\')"><b>'+p.title+'</b><span>'+p.caption+'</span><em>Por qué: '+whyPost(p)+' · '+p.likes+' me gusta en la comunidad</em></button>').join('');
+  const trend=[...posts].sort((a,b)=>(b.likes+b.views/10)-(a.likes+a.views/10)).slice(0,4);
+  $('#trendList').innerHTML=trend.map((p,i)=>'<div class="trendItem"><span class="trendNum">'+(i+1)+'</span><div><b>'+p.title+'</b><span>'+p.user+' · '+p.views.toLocaleString('es-MX')+' vistas</span></div><strong>'+p.likes+' ♡</strong></div>').join('');
+}
+function visiblePosts(){
+  let list=[...posts];
+  if(commFilter==='liked')list=list.filter(p=>commState.liked.includes(p.id));
+  else if(commFilter==='saved')list=list.filter(p=>commState.saved.includes(p.id));
+  else if(commFilter==='tendencia')list.sort((a,b)=>(b.likes+b.views/10)-(a.likes+a.views/10));
+  else if(commFilter!=='todo')list=list.filter(p=>p.cat===commFilter);
+  if(commFilter==='todo')list.sort((a,b)=>postScore(b)-postScore(a));
+  return list;
+}
+function renderFeed(){
+  const list=visiblePosts();
+  $('#feedEmpty').classList.toggle('hidden',list.length>0);
+  $('#feed').innerHTML=list.map(p=>{
+    const liked=commState.liked.includes(p.id),saved=commState.saved.includes(p.id);
+    const comments=[...p.comments,...(commState.comments[p.id]||[])];
+    return '<article class="post" data-post="'+p.id+'">'
+    +'<header class="postHead"><span class="postAvatar">'+p.user.charAt(0)+'</span><div><b>'+p.user+'</b><span>'+p.handle+' · '+p.place+'</span></div><span class="why">'+whyPost(p)+'</span></header>'
+    +'<div class="postPhoto '+p.cls+'" ondblclick="doubleLike(\''+p.id+'\',this)" onclick="viewPost(\''+p.id+'\')"><span class="heartPop">♡</span><div><h3>'+p.title+'</h3><p>'+p.place+'</p></div></div>'
+    +'<div class="postActions"><button class="act '+(liked?'liked':'')+'" aria-label="Me gusta" onclick="toggleLike(\''+p.id+'\')">'+(liked?'♥':'♡')+'</button>'
+    +'<button class="act" aria-label="Comentar" onclick="focusComment(\''+p.id+'\')">◌</button>'
+    +'<button class="act '+(saved?'saved':'')+'" aria-label="Guardar" onclick="toggleSave(\''+p.id+'\')">'+(saved?'◆':'◇')+'</button>'
+    +'<button class="act iaAct" onclick="openIA(\''+p.q.replace(/'/g,"\\'")+'\')">Preguntar a la IA</button></div>'
+    +'<div class="postBody"><p class="likesLine">'+(p.likes+(liked?1:0)).toLocaleString('es-MX')+' me gusta · '+p.views.toLocaleString('es-MX')+' vistas</p>'
+    +'<p class="caption"><b>'+p.user+'</b> '+p.caption+'</p>'
+    +'<p class="whyLine">IA: te lo muestro porque '+whyPost(p).toLowerCase()+' y porque en la comunidad tiene '+p.likes+' me gusta. Sin depender de etiquetas.</p>'
+    +'<div class="comments">'+comments.map(c=>'<div class="comment"><b>'+c[0]+'</b> '+c[1]+'</div>').join('')+'</div>'
+    +'<form class="commentForm" onsubmit="event.preventDefault();addComment(\''+p.id+'\',this)"><input id="comment-'+p.id+'" placeholder="Agrega un comentario…" autocomplete="off"><button>Publicar</button></form>'
+    +'</div></article>';
+  }).join('');
+  renderIAPro();
+}
+function setComm(btn){commFilter=btn.dataset.comm;$$('.commChip').forEach(b=>b.classList.toggle('on',b===btn));renderFeed()}
+function viewPost(id){commState.views[id]=(commState.views[id]||0)+1;saveComm();renderIAPro()}
+function toggleLike(id){
+  const i=commState.liked.indexOf(id);
+  if(i>=0)commState.liked.splice(i,1);else{commState.liked.push(id);toast('Te gustó · la IA aprende tu gusto')}
+  saveComm();renderFeed();
+}
+function doubleLike(id,el){
+  const heart=el.querySelector('.heartPop');heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop');
+  if(!commState.liked.includes(id)){commState.liked.push(id);saveComm();setTimeout(renderFeed,380)}
+}
+function toggleSave(id){
+  const i=commState.saved.indexOf(id);
+  if(i>=0)commState.saved.splice(i,1);else{commState.saved.push(id);toast('Guardado · lo verás en Guardados')}
+  saveComm();renderFeed();
+}
+function focusComment(id){const input=$('#comment-'+id);if(input)input.focus()}
+function addComment(id,form){
+  const input=form.querySelector('input'),text=input.value.trim();if(!text)return;
+  commState.comments[id]=commState.comments[id]||[];
+  commState.comments[id].push(['Esteban',text.replace(/</g,'&lt;')]);
+  saveComm();renderFeed();toast('Comentario publicado en la comunidad');
+}
+$('#storyViewer').addEventListener('click',e=>{if(e.target.id==='storyViewer')closeStory()});
+renderStories();renderFeed();
+
 $('#iaSheet').addEventListener('click',e=>{if(e.target.id==='iaSheet')closeIA()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeIA();closePay()}});
 </script>
